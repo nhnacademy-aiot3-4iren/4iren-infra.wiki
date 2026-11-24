@@ -21,6 +21,7 @@
 - HTTPS는 Cloudflare에서 끝나고, Cloudflare → 서버 구간은 Tunnel로 전달
 - Nginx는 `listen 80`만 하고 인증서를 다루지 않음
 - 터널 토큰은 compose에 직접 쓰지 않고 환경변수(`CLOUDFLARE_TUNNEL_TOKEN`)로 주입
+- 같은 터널에 운영 도구 주소도 추가하고 Cloudflare Access로 보호 → [DL-09](./DL-09-cloudflare-access-ops-tools)
 
 ## 결과
 - 서버의 인바운드 포트를 **하나도 열지 않고** 서비스를 공개

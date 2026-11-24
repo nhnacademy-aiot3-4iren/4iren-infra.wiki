@@ -23,12 +23,16 @@ flowchart LR
   NG -->|/telegram/| NT[notification-1 / 2]
   F -->|Feign · 서비스 이름| GW[gateway-1 / gateway-2]
   GW -->|lb://서비스 이름| SVC[auth · account · core<br/>recommendation · payment<br/>notification · rule-engine · processing]
+  OPS[팀원] -->|grafana · prometheus · eureka<br/>swagger · zipkin .4iren.site| AC{Cloudflare Access<br/>GitHub 로그인}
+  AC --> TN
+  TN -.->|운영 도구는 Nginx를 거치지 않음| TOOLS[grafana · prometheus · eureka-1<br/>gateway-1 Swagger · zipkin]
 ```
 
 - 사용자는 Cloudflare와만 통신합니다. 서버의 실제 IP와 포트는 밖으로 드러나지 않습니다.
 - `cloudflared` 컨테이너가 **서버 안에서 Cloudflare로 나가는 연결(Tunnel)** 을 맺고, 그 연결로 요청을 받아 Nginx 80번 포트로 넘깁니다. 그래서 서버는 인바운드 포트를 하나도 열지 않습니다. → [DL-01](./DL-01-cloudflare-tunnel)
 - Nginx의 upstream은 **front와 notification(텔레그램 웹훅)** 두 개뿐입니다. 내부 서비스끼리는 Nginx를 거치지 않고 Eureka에서 이름으로 찾아 호출합니다. → [DL-02](./DL-02-nginx-edge-eureka-internal)
 - front는 Feign으로 `4iren-gateway`를 부르고, gateway는 `lb://4iren-auth` 같은 라우트로 각 서비스에 요청을 나눕니다. 인증(JWT 검증)은 gateway에서 처리합니다.
+- 운영 도구(Grafana · Prometheus · Eureka · Swagger · Zipkin)는 같은 터널에 주소를 따로 두고 각 컨테이너로 바로 연결합니다. 이 주소들은 **Cloudflare Access**로 묶어 GitHub 로그인을 거친 팀원만 들어올 수 있습니다. → [DL-09](./DL-09-cloudflare-access-ops-tools)
 
 ---
 
@@ -107,4 +111,4 @@ flowchart LR
 - **지표**: Prometheus가 Eureka에서 서비스 목록을 받아 `/actuator/prometheus`를 15초마다 수집합니다. 서비스나 인스턴스가 늘어도 Prometheus 설정을 고치지 않습니다. → [DL-07](./DL-07-prometheus-eureka-discovery)
 - **로그**: Filebeat가 Docker 컨테이너 중 이름에 `team4`가 들어간 것을 자동으로 찾아, 날짜별 인덱스(`4iren-v2-log-yyyy.MM.dd`)로 Elasticsearch에 보냅니다. Filebeat 자기 로그는 제외합니다.
 - **추적**: Zipkin으로 서비스 간 호출을 추적합니다 (적용 범위는 일부 서비스).
-- **접근 제한**: Grafana · Swagger는 GitHub OAuth로 조직 계정만 접근하도록 제한했습니다.
+- **접근 제한**: Grafana · Prometheus · Eureka · Swagger · Zipkin 주소는 Cloudflare Access 애플리케이션 하나로 묶어, GitHub 조직(`nhnacademy-aiot3-4iren`) 멤버 또는 지정한 이메일만 접근하게 했습니다. → [DL-09](./DL-09-cloudflare-access-ops-tools)

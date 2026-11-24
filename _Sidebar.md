@@ -14,6 +14,7 @@
 - [DL-06 Eureka · Config 이중화](./DL-06-eureka-config-redundancy)
 - [DL-07 Prometheus 자동 탐색](./DL-07-prometheus-eureka-discovery)
 - [DL-08 텔레그램 알림](./DL-08-telegram-notification)
+- [DL-09 운영 도구 접근 제어](./DL-09-cloudflare-access-ops-tools)
 
 **[Troubleshooting](./Troubleshooting)**
 - [TS-01 헬스체크 · JWT 필터](./TS-01-healthcheck-blocked-by-jwt-filter)

@@ -5,7 +5,7 @@
 ## 진입 · 네트워크
 | 기술 | 역할 | 선택 이유 |
 |---|---|---|
-| **Cloudflare** (DNS · Tunnel) | 사용자가 가장 먼저 만나는 진입점. 도메인 연결, HTTPS, 터널로 서버까지 전달 | 무료 HTTPS(인증서 발급 · 갱신 불필요), 서버 IP 숨김, DDoS · 악성 봇 1차 차단, 인바운드 포트 없이 공개 → [DL-01](./DL-01-cloudflare-tunnel) |
+| **Cloudflare** (DNS · Tunnel · Access) | 사용자가 가장 먼저 만나는 진입점. 도메인 연결, HTTPS, 터널로 서버까지 전달, 운영 도구 GitHub 로그인 보호 | 무료 HTTPS(인증서 발급 · 갱신 불필요), 서버 IP 숨김, DDoS · 악성 봇 1차 차단, 인바운드 포트 없이 공개 → [DL-01](./DL-01-cloudflare-tunnel), 운영 도구는 Access로 팀원만 → [DL-09](./DL-09-cloudflare-access-ops-tools) |
 | **Nginx** | 터널로 들어온 요청을 front · notification으로 분배하는 리버스 프록시 | 이벤트 기반이라 동시 접속에 강하고 가벼움. 내부 컨테이너를 밖에 직접 노출하지 않음. `least_conn` 분산과 장애 시 다른 서버로 재시도 → [DL-02](./DL-02-nginx-edge-eureka-internal) |
 | **Docker Compose** | 앱 23개 · 인프라 6개 컨테이너를 파일로 정의하고 한 번에 실행 | 설정을 코드로 관리(IaC), 컨테이너 이름으로 통신하는 내부 네트워크 자동 구성, 누구나 명령 한 줄로 같은 환경 재현 |
 

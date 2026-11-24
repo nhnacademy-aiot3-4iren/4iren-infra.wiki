@@ -44,7 +44,7 @@ if (path.startsWith("/actuator") || path.equals("/api/auth/login") || ...) {
 - 안전장치(헬스체크 실패 시 중단)가 있었기 때문에, 설정 실수가 장애로 번지지 않았다.
 
 ## 개선하고 싶은 점
-- 지금은 `/actuator/**` 전체를 열어 두었다. 외부에서 gateway로 직접 들어오는 길은 없지만([DL-02](./DL-02-nginx-edge-eureka-internal)), 열어 둘 경로를 `/actuator/health`와 `/actuator/prometheus`로 좁히거나 관리용 포트를 따로 두는 편이 더 안전하다.
+- 지금은 `/actuator/**` 전체를 열어 두었다. 일반 사용자 요청은 Nginx → front를 거치지만, `swagger.4iren.site`는 gateway-1로 바로 연결된다. 이 주소는 Cloudflare Access로 팀원만 들어올 수 있어 밖에 그대로 노출되지는 않지만([DL-09](./DL-09-cloudflare-access-ops-tools)), 열어 둘 경로를 `/actuator/health`와 `/actuator/prometheus`로 좁히거나 관리용 포트를 따로 두는 편이 더 안전하다.
 
 ## 근거
 - [`4iren-gateway` 9ad26c9](https://github.com/nhnacademy-aiot3-4iren/4iren-gateway/commit/9ad26c9abeabe1c1cf352a6187dacf624dc9a8d9) "hotfix: jwt 토큰 인터셉터에서 헬스체크 제외하도록 설정"

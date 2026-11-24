@@ -12,6 +12,7 @@
 - [DL-06. Eureka · Config 이중화와 설정 중앙 관리](./DL-06-eureka-config-redundancy)
 - [DL-07. Prometheus 수집 대상을 Eureka에서 자동으로](./DL-07-prometheus-eureka-discovery)
 - [DL-08. 알림은 필요한 순간에만, 알림 실패가 배포를 막지 않게](./DL-08-telegram-notification)
+- [DL-09. 운영 도구는 Cloudflare Access로 팀원만](./DL-09-cloudflare-access-ops-tools)
 
 ## 공통 원칙
 - **밖에서 들어오는 길은 하나로**: 외부 요청은 Cloudflare → Nginx → front 한 경로로만 들어온다.
